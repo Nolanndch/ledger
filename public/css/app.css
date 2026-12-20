@@ -619,3 +619,59 @@ tr.transfer td { color: var(--ink-2); }
   button.tag { min-height: 32px; }
   .chip:is(button) { min-height: 30px; padding-inline: 10px; }
 }
+
+/* ================= téléphone : passe de design mobile =================
+   Action principale dans la zone du pouce, cibles ≥ 44 px, texte ≥ 12 px, marges sur la grille de 8 px. */
+@media (max-width: 860px) {
+  /* le flou de l'en-tête crée un bloc conteneur qui piégerait le bouton flottant : fond opaque à la place */
+  .topbar { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--paper); }
+  #addTxBtn {
+    position: fixed; z-index: 21; width: 56px; height: 56px; border-radius: 18px;
+    right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 6px 18px color-mix(in srgb, var(--accent) 35%, transparent);
+    transition: transform .15s ease;
+  }
+  #addTxBtn:active { transform: scale(.94); }
+  #addTxBtn svg { width: 22px; height: 22px; }
+  .toasts { bottom: calc(144px + env(safe-area-inset-bottom, 0px)); }
+  .content { padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px)); }
+
+  /* grille de 8 px */
+  .ledger-strip > div, .summary-strip > div, .stat-grid > div { padding: 16px; }
+  .panel-head, .panel-body, .row, .filters, .edit-row, .add-row { padding-left: 16px; padding-right: 16px; }
+  tbody td:first-child, thead th:first-child { padding-left: 16px; }
+  .content, .view, #invContent, #subContent { gap: 16px; }
+
+  /* lisibilité : plus de texte sous 12 px, hiérarchie portée par la couleur plutôt que par la taille */
+  .kpi-label, .chip, td .meta, .row .sub, .kpi-sub, .hint, .db-pill small, .account-chip small,
+  .mini-kpis small, .price-row .meta, .date-pill small, .period-custom .label, thead th, .field > label, .field > .label,
+  .badge, .mini-bars small, .btn.opening, .nav-label, .nav-label button, .nav-item .count { font-size: 12px; }
+  .topbar .scope, .seg button, .tag, .link-btn, td.date, .warn, .context-note, .op-footer, .form-error { font-size: 13px; }
+  .tabbar button { font-size: 11px; }
+
+  /* positions : la colonne de l'actif cède la place aux montants */
+  table.positions td:first-child { max-width: 112px; }
+  table.positions .meta { max-width: 100%; }
+}
+
+@media (pointer: coarse) {
+  .icon-btn, .topbar .eye-btn { width: 44px; height: 44px; }
+  .btn, .btn.small, .btn.opening { min-height: 44px; }
+  .nav-item { min-height: 44px; }
+  .seg button, .seg.small button { min-height: 40px; }
+  .select.small { min-height: 44px; }
+  button.link-btn, .nav-label button { min-height: 44px; }
+  .input, .select { min-height: 44px; }
+  input.swatch { width: 44px; height: 44px; }
+  /* étiquettes et pastilles gardent leur taille visuelle, la zone d'appui s'étend autour */
+  button.tag, .chip:is(button) { position: relative; min-height: 36px; }
+  button.tag::after, .chip:is(button)::after { content: ""; position: absolute; inset: -4px 0; }
+  input[type="checkbox"]:not(.toggle input) { width: 20px; height: 20px; accent-color: var(--accent); }
+  /* sous 16 px, iOS zoome sur le champ au focus */
+  .select.small, .filters .select, .price-row .input, .price-row .select, .period-dates .input { font-size: 16px; }
+}
+@media (pointer: coarse) {
+  .toggle { width: 44px; height: 26px; }
+  .toggle span::after { width: 20px; height: 20px; }
+  .toggle input:checked + span::after { transform: translateX(18px); }
+}
